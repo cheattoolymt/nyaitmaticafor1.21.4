@@ -62,7 +62,7 @@ public class FallbackBlocks
 
 	private static Identifier registerBasic(String name, Block block)
 	{
-		Identifier id = Identifier.of(Reference.MOD_ID, name);
+		Identifier id = Identifier.of(Reference.RESOURCE_ID, name);
 
 		BLOCK_TO_ID.put(block, id);
 		ID_TO_BLOCK.put(id, block);
@@ -74,7 +74,7 @@ public class FallbackBlocks
 	private static Identifier registerHorizontalConnecting(String name, Block block)
 	{
 		StateManager.Builder<Block, BlockState> builder = new StateManager.Builder<>(block);
-		Identifier id = Identifier.of(Reference.MOD_ID, name);
+		Identifier id = Identifier.of(Reference.RESOURCE_ID, name);
 
 		BLOCK_TO_ID.put(block, id);
 		ID_TO_BLOCK.put(id, block);

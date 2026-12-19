@@ -1,0 +1,8 @@
+{
+    "schemaVersion": 1,
+    "id": "nyaitmatica_smoke",
+    "version": "1.0.0",
+    "environment": "client",
+    "entrypoints": { "client": ["io.github.cheattoolymt.PrinterSmoke"] },
+    "depends": { "nyaitmatica": "*" }
+}

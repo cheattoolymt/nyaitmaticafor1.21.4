@@ -5,6 +5,7 @@
     "minVersion": "0.8",
     "mixins": [
         "block.IMixinAbstractBlock",
+        "block.PrinterBlockItem",
         "block.IMixinFenceGateBlock",
         "block.IMixinRedstoneWireBlock",
         "block.IMixinStairsBlock",

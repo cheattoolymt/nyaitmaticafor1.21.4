@@ -1,5 +1,6 @@
 package fi.dy.masa.litematica.event;
 
+import fi.dy.masa.litematica.printer.PrinterController;
 import javax.annotation.Nullable;
 
 import net.minecraft.client.MinecraftClient;
@@ -28,6 +29,7 @@ public class WorldLoadListener implements IWorldLoadListener
     @Override
     public void onWorldLoadPre(@Nullable ClientWorld worldBefore, @Nullable ClientWorld worldAfter, MinecraftClient mc)
     {
+        PrinterController.INSTANCE.reset();
         // Save the settings before the integrated server gets shut down
         if (worldBefore != null)
         {

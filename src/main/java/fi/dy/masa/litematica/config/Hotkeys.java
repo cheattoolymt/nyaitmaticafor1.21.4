@@ -8,7 +8,7 @@ import fi.dy.masa.litematica.Reference;
 
 public class Hotkeys
 {
-    private static final String HOTKEYS_KEY = Reference.MOD_ID+".config.hotkeys";
+    private static final String HOTKEYS_KEY = Reference.RESOURCE_ID+".config.hotkeys";
 
     public static final ConfigHotkey ADD_SELECTION_BOX                  = new ConfigHotkey("addSelectionBox",                   "M,A").apply(HOTKEYS_KEY);
     public static final ConfigHotkey CLONE_SELECTION                    = new ConfigHotkey("cloneSelection",                    "").apply(HOTKEYS_KEY);
@@ -89,7 +89,11 @@ public class Hotkeys
     public static final ConfigHotkey TOOL_SELECT_MODIFIER_BLOCK_2       = new ConfigHotkey("toolSelectModifierBlock2",          "LEFT_SHIFT", KeybindSettings.MODIFIER_INGAME).apply(HOTKEYS_KEY);
     public static final ConfigHotkey UNLOAD_CURRENT_SCHEMATIC           = new ConfigHotkey("unloadCurrentSchematic",            "").apply(HOTKEYS_KEY);
 
+    public static final ConfigHotkey TOGGLE_PRINTER = new ConfigHotkey("togglePrinter", "",
+            "litematica.printer.comment.hotkey", "litematica.printer.name.hotkey", "litematica.printer.name.hotkey");
+
     public static final List<ConfigHotkey> HOTKEY_LIST = ImmutableList.of(
+            TOGGLE_PRINTER,
             ADD_SELECTION_BOX,
             CLONE_SELECTION,
             DELETE_SELECTION_BOX,

@@ -1,5 +1,6 @@
 package fi.dy.masa.litematica.gui;
 
+import fi.dy.masa.litematica.printer.PrinterConfig;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
@@ -44,6 +45,7 @@ public class GuiConfigs extends GuiConfigsBase
         x += this.createButton(x, y, -1, ConfigGuiTab.VISUALS);
         x += this.createButton(x, y, -1, ConfigGuiTab.COLORS);
         x += this.createButton(x, y, -1, ConfigGuiTab.HOTKEYS);
+        x += this.createButton(x, y, -1, ConfigGuiTab.PRINTER);
         x += this.createButton(x, y, -1, ConfigGuiTab.RENDER_LAYERS);
         //x += this.createButton(x, y, -1, ConfigGuiTab.TEST);
     }
@@ -90,6 +92,7 @@ public class GuiConfigs extends GuiConfigsBase
             case INFO_OVERLAYS -> Configs.InfoOverlays.OPTIONS;
             case VISUALS -> Configs.Visuals.OPTIONS;
             case COLORS -> Configs.Colors.OPTIONS;
+            case PRINTER -> PrinterConfig.OPTIONS;
             case HOTKEYS -> Hotkeys.HOTKEY_LIST;
             case RENDER_LAYERS -> Collections.emptyList();
             //case TEST -> Configs.Test.OPTIONS;
@@ -128,6 +131,7 @@ public class GuiConfigs extends GuiConfigsBase
         VISUALS         ("litematica.gui.button.config_gui.visuals"),
         COLORS          ("litematica.gui.button.config_gui.colors"),
         HOTKEYS         ("litematica.gui.button.config_gui.hotkeys"),
+        PRINTER         ("litematica.gui.button.config_gui.printer"),
         RENDER_LAYERS   ("litematica.gui.button.config_gui.render_layers");
         //TEST            ("litematica.gui.button.config_gui.test");
 

@@ -1,5 +1,6 @@
 package fi.dy.masa.litematica.config;
 
+import fi.dy.masa.litematica.printer.PrinterConfig;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -29,9 +30,11 @@ public class Configs implements IConfigHandler
 {
     private static final String CONFIG_FILE_NAME = Reference.MOD_ID + ".json";
 
-    private static final String GENERIC_KEY = Reference.MOD_ID+".config.generic";
+    private static final String GENERIC_KEY = Reference.RESOURCE_ID+".config.generic";
     public static class Generic
     {
+        public static final ConfigBoolean RESTORE_PLACEMENT_ON_REOPEN = new ConfigBoolean("restorePlacementOnReopen", true,
+                "nyaitmatica.comment.restore", "nyaitmatica.name.restore", "nyaitmatica.name.restore");
         public static final ConfigOptionList    EASY_PLACE_PROTOCOL         = new ConfigOptionList("easyPlaceProtocolVersion", EasyPlaceProtocol.AUTO).apply(GENERIC_KEY);
         public static final ConfigOptionList    PASTE_NBT_BEHAVIOR          = new ConfigOptionList("pasteNbtRestoreBehavior", PasteNbtBehavior.NONE).apply(GENERIC_KEY);
         public static final ConfigOptionList    PASTE_REPLACE_BEHAVIOR      = new ConfigOptionList("pasteReplaceBehavior", ReplaceBehavior.NONE).apply(GENERIC_KEY);
@@ -136,6 +139,7 @@ public class Configs implements IConfigHandler
                 //EASY_PLACE_POST_REWRITE,
                 EASY_PLACE_SP_HANDLING,
                 EASY_PLACE_SP_VALIDATION,
+                RESTORE_PLACEMENT_ON_REOPEN,
                 EASY_PLACE_PROTOCOL,
                 EASY_PLACE_SWING_HAND,
                 EASY_PLACE_VANILLA_REACH,
@@ -205,7 +209,7 @@ public class Configs implements IConfigHandler
         );
     }
 
-    private static final String VISUALS_KEY = Reference.MOD_ID+".config.visuals";
+    private static final String VISUALS_KEY = Reference.RESOURCE_ID+".config.visuals";
     public static class Visuals
     {
         public static final ConfigBoolean       ENABLE_AREA_SELECTION_RENDERING     = new ConfigBoolean("enableAreaSelectionBoxesRendering", true).apply(VISUALS_KEY);
@@ -303,7 +307,7 @@ public class Configs implements IConfigHandler
         );
     }
 
-    private static final String INFO_OVERLAYS_KEY = Reference.MOD_ID+".config.info_overlays";
+    private static final String INFO_OVERLAYS_KEY = Reference.RESOURCE_ID+".config.info_overlays";
     public static class InfoOverlays
     {
         public static final ConfigOptionList    BLOCK_INFO_LINES_ALIGNMENT          = new ConfigOptionList("blockInfoLinesAlignment", HudAlignment.TOP_RIGHT).apply(INFO_OVERLAYS_KEY);
@@ -369,7 +373,7 @@ public class Configs implements IConfigHandler
         );
     }
 
-    private static final String COLORS_KEY = Reference.MOD_ID+".config.colors";
+    private static final String COLORS_KEY = Reference.RESOURCE_ID+".config.colors";
     public static class Colors
     {
         public static final ConfigColor AREA_SELECTION_BOX_SIDE_COLOR       = new ConfigColor("areaSelectionBoxSideColor",          "#30FFFFFF").apply(COLORS_KEY);
@@ -414,6 +418,7 @@ public class Configs implements IConfigHandler
                 ConfigUtils.readConfigBase(root, "Colors", Colors.OPTIONS);
                 ConfigUtils.readConfigBase(root, "Generic", Generic.OPTIONS);
                 ConfigUtils.readConfigBase(root, "Hotkeys", Hotkeys.HOTKEY_LIST);
+                ConfigUtils.readConfigBase(root, "Printer", PrinterConfig.OPTIONS);
                 ConfigUtils.readConfigBase(root, "InfoOverlays", InfoOverlays.OPTIONS);
                 ConfigUtils.readConfigBase(root, "Visuals", Visuals.OPTIONS);
 
@@ -452,6 +457,7 @@ public class Configs implements IConfigHandler
             ConfigUtils.writeConfigBase(root, "Colors", Colors.OPTIONS);
             ConfigUtils.writeConfigBase(root, "Generic", Generic.OPTIONS);
             ConfigUtils.writeConfigBase(root, "Hotkeys", Hotkeys.HOTKEY_LIST);
+            ConfigUtils.writeConfigBase(root, "Printer", PrinterConfig.OPTIONS);
             ConfigUtils.writeConfigBase(root, "InfoOverlays", InfoOverlays.OPTIONS);
             ConfigUtils.writeConfigBase(root, "Visuals", Visuals.OPTIONS);
 

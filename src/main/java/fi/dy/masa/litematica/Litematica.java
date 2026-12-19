@@ -1,5 +1,7 @@
 package fi.dy.masa.litematica;
 
+import fi.dy.masa.litematica.printer.PrinterController;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import net.fabricmc.api.ModInitializer;
@@ -13,6 +15,7 @@ public class Litematica implements ModInitializer
     @Override
     public void onInitialize()
     {
+        ClientTickEvents.END_CLIENT_TICK.register(PrinterController.INSTANCE::onClientTick);
         InitializationHandler.getInstance().registerInitializationHandler(new InitHandler());
     }
 

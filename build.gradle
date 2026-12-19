@@ -1,0 +1,74 @@
+plugins {
+    id 'fabric-loom' version '1.9.2'
+}
+
+allprojects {
+    apply plugin: 'fabric-loom'
+    group = 'io.github.cheattoolymt'
+    version = project == rootProject ? mod_version : malilib_version
+
+    repositories {
+        maven {
+            url = 'https://maven.terraformersmc.com/releases/'
+            content { includeGroup 'com.terraformersmc' }
+        }
+    }
+    dependencies {
+        minecraft "com.mojang:minecraft:${minecraft_version}"
+        mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
+        modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+        modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+        compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+        modCompileOnly("com.terraformersmc:modmenu:${modmenu_version}") { transitive = false }
+    }
+    java {
+        toolchain.languageVersion = JavaLanguageVersion.of(21)
+        withSourcesJar()
+    }
+    tasks.withType(JavaCompile).configureEach {
+        options.release = 21
+        options.encoding = 'UTF-8'
+    }
+    processResources {
+        inputs.property 'mod_version', project.version
+        filesMatching('fabric.mod.json') { expand(mod_version: project.version) }
+        exclude '**/*.xcf', '**/xcf/**'
+    }
+    tasks.withType(AbstractArchiveTask).configureEach {
+        preserveFileTimestamps = false
+        reproducibleFileOrder = true
+    }
+    jar {
+        from(['LICENSE.txt', rootProject.file('COPYING.txt')]) { into 'META-INF/licenses' }
+    }
+}
+
+dependencies {
+    implementation project(path: ':malilib', configuration: 'namedElements')
+    include project(':malilib')
+}
+
+jar {
+    from('licenses') { into 'META-INF/licenses' }
+}
+loom { accessWidenerPath = file('src/main/resources/litematica.accesswidener') }
+project(':malilib') {
+    loom { accessWidenerPath = file('src/main/resources/malilib.accesswidener') }
+}
+
+// Opt-in, separate integration-test mod. Never included in the player-facing JAR.
+sourceSets {
+    smoke {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    }
+}
+def testMod = tasks.register('smokeDevJar', Jar) {
+    archiveClassifier = 'smoke-dev'
+    from sourceSets.smoke.output
+}
+tasks.register('smokeJar', net.fabricmc.loom.task.RemapJarTask) {
+    inputFile = testMod.flatMap { it.archiveFile }
+    classpath.from(sourceSets.main.compileClasspath)
+    archiveClassifier = 'smoke'
+    addNestedDependencies = false
+}

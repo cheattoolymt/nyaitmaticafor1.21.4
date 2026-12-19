@@ -13,13 +13,13 @@ import net.minecraft.registry.Registries;
  */
 public class CachedTagManager
 {
-	public static final CachedTagKey GLASS_ITEMS_KEY                = new CachedTagKey(Reference.MOD_ID, "glass_items");
-	public static final CachedTagKey GLASS_PANE_ITEMS_KEY           = new CachedTagKey(Reference.MOD_ID, "glass_pane_items");
-	public static final CachedTagKey CONCRETE_POWDER_ITEMS_KEY      = new CachedTagKey(Reference.MOD_ID, "concrete_powder_items");
-	public static final CachedTagKey CONCRETE_ITEMS_KEY             = new CachedTagKey(Reference.MOD_ID, "concrete_items");
-	public static final CachedTagKey GLAZED_TERRACOTTA_ITEMS_KEY    = new CachedTagKey(Reference.MOD_ID, "glazed_terracotta_items");
-	public static final CachedTagKey PACKED_BLOCK_ITEMS_KEY         = new CachedTagKey(Reference.MOD_ID, "packed_block_items");
-    public static final CachedTagKey UNPACKED_BLOCK_ITEMS_KEY       = new CachedTagKey(Reference.MOD_ID, "unpacked_block_items");
+	public static final CachedTagKey GLASS_ITEMS_KEY                = new CachedTagKey(Reference.RESOURCE_ID, "glass_items");
+	public static final CachedTagKey GLASS_PANE_ITEMS_KEY           = new CachedTagKey(Reference.RESOURCE_ID, "glass_pane_items");
+	public static final CachedTagKey CONCRETE_POWDER_ITEMS_KEY      = new CachedTagKey(Reference.RESOURCE_ID, "concrete_powder_items");
+	public static final CachedTagKey CONCRETE_ITEMS_KEY             = new CachedTagKey(Reference.RESOURCE_ID, "concrete_items");
+	public static final CachedTagKey GLAZED_TERRACOTTA_ITEMS_KEY    = new CachedTagKey(Reference.RESOURCE_ID, "glazed_terracotta_items");
+	public static final CachedTagKey PACKED_BLOCK_ITEMS_KEY         = new CachedTagKey(Reference.RESOURCE_ID, "packed_block_items");
+    public static final CachedTagKey UNPACKED_BLOCK_ITEMS_KEY       = new CachedTagKey(Reference.RESOURCE_ID, "unpacked_block_items");
 
     public List<CachedTagKey> getKeys()
     {

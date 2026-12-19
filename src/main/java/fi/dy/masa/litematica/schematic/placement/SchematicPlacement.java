@@ -72,6 +72,7 @@ public class SchematicPlacement
     private Box enclosingBox;
     @Nullable
     private File schematicFile;
+    @Nullable private File sourceFile;
     @Nullable
     private String selectedSubRegionName;
     @Nullable
@@ -97,6 +98,7 @@ public class SchematicPlacement
         this.hashId = hash != null ? hash : UUID.randomUUID();
         this.schematic = schematic;
         this.schematicFile = schematic.getFile();
+        this.sourceFile = this.schematicFile;
         this.origin = origin;
         this.name = name;
         this.subRegionCount = schematic.getSubRegionCount();
@@ -921,7 +923,24 @@ public class SchematicPlacement
     @Nullable
     public JsonObject toJson()
     {
-        if (this.schematic.getFile() != null)
+        return this.toJson(this.schematic.getFile());
+    }
+
+    @Nullable
+    File getSourceFile()
+    {
+        return this.sourceFile;
+    }
+
+    void setSourceFile(File file)
+    {
+        this.sourceFile = file;
+    }
+
+    @Nullable
+    JsonObject toJson(@Nullable File file)
+    {
+        if (file != null)
         {
             JsonObject obj = new JsonObject();
             JsonArray arr = new JsonArray();
@@ -930,7 +949,7 @@ public class SchematicPlacement
             arr.add(this.origin.getY());
             arr.add(this.origin.getZ());
 
-            obj.add("schematic", new JsonPrimitive(this.schematic.getFile().getAbsolutePath()));
+            obj.add("schematic", new JsonPrimitive(file.getAbsolutePath()));
             obj.add("name", new JsonPrimitive(this.name));
             obj.add("origin", arr);
             obj.add("rotation", new JsonPrimitive(this.rotation.name()));
@@ -983,6 +1002,12 @@ public class SchematicPlacement
     @Nullable
     public static SchematicPlacement fromJson(JsonObject obj)
     {
+        return fromJson(obj, null);
+    }
+
+    @Nullable
+    static SchematicPlacement fromJson(JsonObject obj, @Nullable LitematicaSchematic loadedSchematic)
+    {
         if (JsonUtils.hasString(obj, "schematic") &&
             JsonUtils.hasString(obj, "name") &&
             JsonUtils.hasArray(obj, "origin") &&
@@ -991,7 +1016,7 @@ public class SchematicPlacement
             JsonUtils.hasArray(obj, "placements"))
         {
             File file = new File(obj.get("schematic").getAsString());
-            LitematicaSchematic schematic = SchematicHolder.getInstance().getOrLoad(file);
+            LitematicaSchematic schematic = loadedSchematic != null ? loadedSchematic : SchematicHolder.getInstance().getOrLoad(file);
 
             if (schematic == null)
             {
@@ -1016,6 +1041,7 @@ public class SchematicPlacement
             boolean enableRender = JsonUtils.getBoolean(obj, "enable_render");
 
             SchematicPlacement schematicPlacement = new SchematicPlacement(schematic, pos, name, enabled, enableRender, hashCode);
+            schematicPlacement.sourceFile = file;
             schematicPlacement.rotation = rotation;
             schematicPlacement.mirror = mirror;
             schematicPlacement.ignoreEntities = JsonUtils.getBoolean(obj, "ignore_entities");

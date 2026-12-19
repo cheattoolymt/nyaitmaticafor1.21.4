@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import fi.dy.masa.litematica.config.Configs;
+import fi.dy.masa.litematica.printer.PrinterController;
 import fi.dy.masa.litematica.data.DataManager;
 import fi.dy.masa.litematica.util.WorldUtils;
 
@@ -38,6 +39,12 @@ public abstract class MixinMinecraftClient extends ReentrantThreadExecutor<Runna
                 ci.cancel();
             }
         }
+    }
+
+    @Inject(method = "render(Z)V", at = @At("HEAD"))
+    private void nyaitmatica_samplePlayer(boolean tick, CallbackInfo ci)
+    {
+        PrinterController.INSTANCE.onRenderTick((MinecraftClient) (Object) this);
     }
 
     @Inject(method = "tick()V", at = @At("HEAD"))

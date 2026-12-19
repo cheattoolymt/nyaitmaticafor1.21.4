@@ -5,6 +5,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
+import net.minecraft.network.packet.s2c.play.BlockUpdateS2CPacket;
+import net.minecraft.network.packet.s2c.play.ChunkDeltaUpdateS2CPacket;
+import fi.dy.masa.litematica.printer.schematica.SchematicPrinter;
 import net.minecraft.network.packet.CustomPayload;
 import net.minecraft.network.packet.s2c.play.ChunkDataS2CPacket;
 import net.minecraft.network.packet.s2c.play.GameMessageS2CPacket;
@@ -19,6 +22,21 @@ import fi.dy.masa.litematica.util.SchematicWorldRefresher;
 @Mixin(ClientPlayNetworkHandler.class)
 public abstract class MixinClientPlayNetworkHandler
 {
+    @Inject(method = "onBlockUpdate", at = @At("RETURN"))
+    private void nyaitmatica_confirmSupport(BlockUpdateS2CPacket packet, CallbackInfo ci)
+    {
+        SchematicPrinter.INSTANCE.onServerBlockUpdate(packet.getPos());
+    }
+
+    @Inject(method = "onChunkDeltaUpdate", at = @At("RETURN"))
+    private void nyaitmatica_confirmSupports(ChunkDeltaUpdateS2CPacket packet, CallbackInfo ci)
+    {
+        if (SchematicPrinter.INSTANCE.hasPendingSupports())
+        {
+            packet.visitUpdates((pos, state) -> SchematicPrinter.INSTANCE.onServerBlockUpdate(pos));
+        }
+    }
+
     @Inject(method = "onChunkData", at = @At("RETURN"))
     private void litematica_onUpdateChunk(ChunkDataS2CPacket packet, CallbackInfo ci)
     {
@@ -39,6 +57,7 @@ public abstract class MixinClientPlayNetworkHandler
     @Inject(method = "onUnloadChunk", at = @At("RETURN"))
     private void litematica_onChunkUnload(UnloadChunkS2CPacket packet, CallbackInfo ci)
     {
+        SchematicPrinter.INSTANCE.onClientChunkUnload(packet.pos().x, packet.pos().z);
         if (Configs.Generic.LOAD_ENTIRE_SCHEMATICS.getBooleanValue() == false)
         {
             //Litematica.debugLog("MixinClientPlayNetworkHandler#litematica_onChunkUnload({}, {})", packet.pos().x, packet.pos().z);

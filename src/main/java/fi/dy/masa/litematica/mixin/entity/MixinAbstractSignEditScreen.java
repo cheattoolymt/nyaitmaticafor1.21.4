@@ -11,6 +11,7 @@ import net.minecraft.block.entity.SignBlockEntity;
 import net.minecraft.client.gui.screen.ingame.AbstractSignEditScreen;
 
 import fi.dy.masa.litematica.config.Configs;
+import fi.dy.masa.litematica.printer.schematica.SchematicPrinter;
 import fi.dy.masa.litematica.util.WorldUtils;
 
 @Mixin(value = AbstractSignEditScreen.class, priority = 990)
@@ -23,7 +24,8 @@ public class MixinAbstractSignEditScreen
     @Inject(method = "init", at = @At("HEAD"))
     private void litematica_insertSignText(CallbackInfo ci)
     {
-        if (Configs.Generic.SIGN_TEXT_PASTE.getBooleanValue())
+        if (!SchematicPrinter.INSTANCE.fillSign(this.blockEntity, this.messages, this.front) &&
+            Configs.Generic.SIGN_TEXT_PASTE.getBooleanValue())
         {
             WorldUtils.insertSignTextFromSchematic(this.blockEntity, this.messages, this.front);
         }
